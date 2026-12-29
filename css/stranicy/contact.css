@@ -1,0 +1,15 @@
+form :is(input,textarea):focus{outline:none}
+form textarea{resize:none}
+form div:has(>:is(input[type="text"],input[type="email"],textarea):focus)::after{border:2px solid rgb(221,221,221)!important}
+form :is(input,textarea)::placeholder{color:rgb(153,153,153);opacity:1}
+@media (max-width:809.98px){form :is(input,textarea)::placeholder{color:rgba(255,255,255,.6)}}
+
+form button[type="submit"] p{transition:color .2s ease}
+form button[type="submit"]:is(.idyot,.otpravleno,.oshibka){cursor:default;opacity:1}
+form button[type="submit"].oshibka{background-color:rgba(255,34,68,.15)}
+form button[type="submit"].oshibka p{color:rgb(255,34,68)}
+form button[type="submit"].idyot p{opacity:0}
+form button[type="submit"].idyot::after{content:"";position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:conic-gradient(rgb(0,0,0) 7deg,rgba(0,0,0,0) 342deg);-webkit-mask:radial-gradient(closest-side,transparent 78%,#000 80%);mask:radial-gradient(closest-side,transparent 78%,#000 80%);animation:pismo-idyot 1s linear infinite}
+@keyframes pismo-idyot{to{transform:rotate(360deg)}}
+
+.forma-bez-adresa{margin:0;font:400 14px/1.45 var(--shrift-tekst);color:rgba(255,255,255,.62)}

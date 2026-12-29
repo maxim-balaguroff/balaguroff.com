@@ -1,0 +1,6 @@
+html,body{background:var(--fon);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+.sgo{min-height:100vh;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;font-family:var(--shrift-tekst)}
+.sgo-k{margin:0;font-size:12px;font-weight:500;line-height:1.3;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.62)}
+.sgo-a{font-size:17px;line-height:1.5;color:rgba(255,255,255,.92);text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:3px}
+.sgo-a:hover,.sgo-a:focus-visible{color:#fff;text-decoration-color:rgba(255,255,255,.8)}
+.in-a{font:400 24px/1.2 var(--shrift-zagolovok);letter-spacing:-.02em;color:var(--akcent);text-decoration:none}
