@@ -5,6 +5,8 @@ body{background:var(--fon);overflow-x:clip;min-height:100vh;display:flex;flex-di
 body>*{flex:none}
 #main{position:relative;width:100%;flex:1 0 auto}
 ::selection{background:rgb(232,190,104);color:rgb(12,12,14)}
+button{color:rgb(0,0,0)}
+button:disabled{color:rgba(16,16,16,.3)}
 [data-lenis-prevent]{overscroll-behavior:contain}
 .variant{display:contents}
 
