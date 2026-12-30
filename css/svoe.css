@@ -16,3 +16,27 @@
 #main [data-sh="k"] .ae .bb .bl{top:190px;transform:translateY(-50%)}
 #main .ae .in:has(>.bb) .top{order:2;margin-top:24px}
 #main [data-sh="k"] .ae .in:has(>.bb) .top{margin-top:-30px}
+
+#main [data-sloj="About lead"] .al .p{white-space:pre-line}
+#main h1.h[data-en^="Questions about a job"]{white-space:pre-line}
+
+@media (max-width:809.98px){
+#main [data-sloj="Applied across"]{padding-top:0}
+#main [data-sloj="Applied across"]>[data-sloj="End row"]{gap:0!important}
+#main [data-sloj="Applied across"] [data-sloj="End film card"]{height:auto!important;min-height:100vh;min-height:100lvh;width:auto;margin:0 -20px;align-self:stretch;justify-content:center}
+#main [data-sloj="Applied across"] [data-sloj="End film card"]>[data-sloj="End film"]{height:auto!important;aspect-ratio:8/7;width:min(100%,98vh)}
+#main [data-sloj="Applied across"] [data-sloj="Film fade (phone)"]{background-image:linear-gradient(rgb(0,0,0) 0%,rgba(0,0,0,.72) 5%,rgba(0,0,0,.3) 11%,rgba(0,0,0,0) 20%,rgba(0,0,0,0) 81%,rgba(0,0,0,.34) 90%,rgba(0,0,0,.76) 96%,rgb(0,0,0) 100%)}
+#main [data-sloj="Applied across"] [data-sloj="End copy"]{gap:0;min-height:calc(100vh - 100px);min-height:calc(100lvh - 100px)}
+#main [data-sloj="Applied across"] [data-sloj="End text"]{display:contents}
+#main [data-sloj="Applied across"] [data-sloj^="End heading"] br{display:none}
+#main [data-sloj="Applied across"] [data-sloj^="End heading"] span{display:block;text-wrap:balance}
+#main [data-sloj="Applied across"] [data-sloj^="End heading"] span:first-child{font-size:min(16.9px,4.2vw);line-height:1.35;letter-spacing:-.01em}
+#main [data-sloj="Applied across"] [data-sloj^="End heading"] span:last-child{margin-top:4px;font-size:36px;line-height:1.15;letter-spacing:-.025em}
+html[data-yazyk="ru"] #main [data-sloj="Applied across"] [data-sloj^="End heading"] span:first-child{font-size:min(17.8px,4.42vw)}
+html[data-yazyk="zh"] #main [data-sloj="Applied across"] [data-sloj^="End heading"] span:first-child{font-size:min(20px,5vw);letter-spacing:0}
+#main [data-sloj="Applied across"] [data-sloj^="Intent doors"]{order:1;margin-top:8px}
+#main [data-sloj="Applied across"] [data-sloj^="Intent doors"] .p37d a{padding-top:10px!important;padding-bottom:11px!important}
+#main [data-sloj="Applied across"] [data-sloj="End actions"]{order:2;margin-top:10px}
+#main [data-sloj="Applied across"] [data-sloj^="End heading"]+div{order:3;margin-top:18px}
+#main [data-sloj="Applied across"] [data-sloj^="End heading"]+div p{max-width:280px;margin-left:auto;margin-right:auto;white-space:normal;text-wrap:balance}
+}

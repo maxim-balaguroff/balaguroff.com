@@ -9,6 +9,9 @@ A site update is a few files uploaded to the repository root:
 Every file is checked by SHA-256 before it enters the tree. A file already in the tree with the right hash is kept;
 otherwise it is taken from bundle.zip; otherwise it is downloaded from the address in the SOURCE variable, if one is set.
 Files of the previous list that are absent from the new one are removed, except paths under "# keep <prefix>" directives.
+Then every other file of the tree that is neither in the new list nor under a "# keep" prefix is removed as well: a folder
+kept by an earlier delivery is not part of the previous list any more and would otherwise stay in the tree forever.
+.git, .github and the delivery files in the root are never touched by this sweep.
 Then the delivery files move to .github/site-sync/ (not published) and the result is committed and pushed.
 With no manifest.tsv in the root the script does nothing and the workflow publishes the tree as it is.
 """
@@ -146,6 +149,26 @@ def main():
             while folder and not os.listdir(folder):
                 os.rmdir(folder)
                 folder = os.path.dirname(folder)
+
+    # the sweep: leftovers that no list remembers (for example a folder kept by an earlier delivery)
+    delivery = {MANIFEST, BUNDLE, SELF} | set(parts)
+    stale = []
+    for folder, subs, names in os.walk("."):
+        if folder == ".":
+            subs[:] = [x for x in subs if x not in (".git", ".github")]
+        for f in names:
+            name = os.path.relpath(os.path.join(folder, f), ".").replace(os.sep, "/")
+            if name not in new and name not in delivery and not any(name.startswith(k) for k in keep):
+                stale.append(name)
+    for name in sorted(stale):
+        os.remove(name)
+        removed += 1
+        folder = os.path.dirname(name)
+        while folder and not os.listdir(folder):
+            os.rmdir(folder)
+            folder = os.path.dirname(folder)
+    if stale:
+        print("Leftovers outside the list removed: %d (%s%s)." % (len(stale), ", ".join(sorted(stale)[:3]), " ..." if len(stale) > 3 else ""))
 
     os.makedirs(HOME, exist_ok=True)
     os.replace(MANIFEST, old_path)
