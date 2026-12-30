@@ -41,7 +41,13 @@ const JOIN = `
 [data-sloj="Discuss"] [data-sloj="Card"]{border-top-left-radius:0 !important;border-top-right-radius:0 !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
 @media (max-width: 809.98px){ [data-sloj="Discuss"] [data-sloj="Card"]{border-top:0 !important} }
 `
-export default function CaseClip(props) {const {scene = "", showFor = "rise", src = "", poster = "", label = "", heading = "", text = "", caption = "", compact = false, merge = false, style } = props
+function spravka(spec) {const st = String(spec || "").split("\n").map((s) => s.trim()).filter(Boolean)
+if (st.length < 2) return null
+const ryady = st.slice(1).filter((s) => s.includes(" | ")).map((s) => s.split(" | "))
+const snoska = st.slice(1).filter((s) => s.startsWith("* ")).map((s) => s.slice(2))
+return jsx("div", {className: "sp", "data-svoj-vid": "" }, jsx("h4", null, st[0]), jsx("dl", null, ryady.flatMap((r, i) => [jsx("dt", {key: "t" + i }, r[0]), jsx("dd", {key: "d" + i }, r[1])])), snoska.length ? jsx("p", null, snoska.join(" ")) : null)
+}
+export default function CaseClip(props) {const {scene = "", showFor = "rise", src = "", poster = "", label = "", heading = "", text = "", caption = "", compact = false, merge = false, spec = "", style } = props
 const ref = useRef(null)
 const [still, setStill] = useState(false)
 const onCanvas = RenderTarget.current() === RenderTarget.canvas
@@ -73,7 +79,7 @@ near.disconnect()
 if (!show) return jsx("div", {style: {display: "none" } })
 return (jsx("div", {className: "cclip" + (compact ? " compact" : "") + (merge ? " merged" : ""), style: style }, jsx("style", {dangerouslySetInnerHTML: {__html: merge ? CSS + JOIN : CSS } }), jsx("div", {className: "card" }, jsx("div", {className: "head" }, jsx("p", {className: "lb" }, label), jsx("h3", null, heading)), jsx("div", {className: "body" }, jsx("p", {className: "tx" }, text), jsx("div", null, jsx("div", {className: "win" }, still || onCanvas || !src ? (poster ? jsx("img", {src: poster, alt: caption || heading, loading: "lazy", decoding: "async" }) : null
 ) : (jsx("video", {ref: ref, src: src, poster: poster || undefined, muted: true, loop: true, playsInline: true, preload: "none", "aria-label": caption || heading })
-)), caption ? jsx("p", {className: "cap" }, caption) : null))))
+)), caption ? jsx("p", {className: "cap" }, caption) : null), spravka(spec))))
 )
 }
 CaseClip.displayName = "CaseClip"

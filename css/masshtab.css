@@ -1,0 +1,10 @@
+@media (min-width:810px){
+html[data-masshtab]{--m:var(--m-zadan)}
+html[data-masshtab] :is(#main,body>[data-obshchee],body>.sgp,body>[data-line-mini],body>#gz-ctl,body>button,body>nav[data-page-rail]){zoom:var(--m)}
+html[data-masshtab] .kursor>b,html[data-masshtab] .kursor>i{zoom:var(--m)}
+html[data-masshtab] #gz-cap p{zoom:var(--m)}
+html[data-masshtab] [class^="cs"]:not(.tm) .pic svg{max-height:calc(100vh / var(--m) - 360px)}
+html[data-masshtab] .ae .bb{width:min(var(--cw),calc(var(--cv) / var(--m)))}
+}
+@media (min-width:1760px){html[data-masshtab]{--m:calc((1 + var(--m-zadan)) / 2)}}
+@media (min-width:1850px){html[data-masshtab]{--m:1}}

@@ -94,9 +94,9 @@ const o = op.getBoundingClientRect()
 const me = el.getBoundingClientRect()
 if (!r.width) return
 const word = el.querySelector(".lnt-t")
-const full = me.width + (word && !word.offsetWidth ? 140 : 0)
-setTight(r.right + 18 + full > window.innerWidth - 12)
-el.style.transform = "translate(" + Math.round(r.right - o.left + 18) + "px," + Math.round(r.top - o.top + r.height / 2 - (me.height || 22) / 2) + "px)"
+const mz = el.currentCSSZoom || 1, full = me.width + (word && !word.offsetWidth ? 140 * mz : 0)
+setTight(r.right + 18 * mz + full > window.innerWidth - 12)
+el.style.transform = "translate(" + Math.round((r.right - o.left) / mz + 18) + "px," + Math.round((r.top - o.top + r.height / 2) / mz - (me.height / mz || 22) / 2) + "px)"
 el.style.opacity = "1"
 }
 const loop = () => {place()

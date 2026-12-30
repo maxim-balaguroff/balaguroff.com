@@ -92,7 +92,7 @@ let dist = Infinity
 list.forEach((it, i) => {if (i === 0) return
 const el = visibleLayer(it.layer)
 if (!el) return
-const top = Math.max(0, el.getBoundingClientRect().top + y - offset)
+const top = Math.max(0, el.getBoundingClientRect().top + y - offset * (el.currentCSSZoom || 1))
 const d = top - y
 if (top > max || d > below || d < -above) return
 if (Math.abs(d) < Math.abs(dist)) {dist = d
@@ -210,14 +210,14 @@ return () => document.removeEventListener("pointerdown", away)
 const go = (i ) => {const el = visibleLayer(list[i].layer)
 if (!el) return
 const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-const top = i === 0 ? 0 : Math.max(0, el.getBoundingClientRect().top + window.scrollY - offset)
+const top = i === 0 ? 0 : Math.max(0, el.getBoundingClientRect().top + window.scrollY - offset * (el.currentCSSZoom || 1))
 jumpUntil = performance.now() + 1600
 window.scrollTo({top, behavior: calm ? "auto" : "smooth" })
 }
 const jump = (kind ) => {const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches
 const end = kind === "end" ? visibleLayer(endLayer) : null
 if (kind === "end" && !end) return
-const top = end ? Math.max(0, end.getBoundingClientRect().top + window.scrollY - offset) : 0
+const top = end ? Math.max(0, end.getBoundingClientRect().top + window.scrollY - offset * (end.currentCSSZoom || 1)) : 0
 jumpUntil = performance.now() + 1600
 window.scrollTo({top, behavior: calm ? "auto" : "smooth" })
 const heads = Array.from((end || document).querySelectorAll(end ? "h1, h2, h3, p" : "h1"))

@@ -9,7 +9,7 @@ const go = (e) => {if (typeof document === "undefined") return
 const el = document.getElementById(id)
 if (!el) return
 e.preventDefault()
-const y = el.getBoundingClientRect().top + window.scrollY - 110
+const y = el.getBoundingClientRect().top + window.scrollY - 110 * (el.currentCSSZoom || 1)
 window.scrollTo({top: Math.max(0, y), behavior: "smooth" })
 }
 return (jsx("div", {style: {...style } }, jsx("style", {dangerouslySetInnerHTML: {__html: CSS } }), jsx("div", {style: {marginTop: -(lift || 0) } }, jsx("a", {className: "jmpl", href: "#" + id, onClick: go, style: size ? {fontSize: size } : undefined }, text || "Joint research \u2193")))

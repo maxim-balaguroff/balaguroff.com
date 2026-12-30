@@ -128,7 +128,7 @@ useEffect(() => {if (canvas) return
 const go = () => {if (window.location.hash !== "#publications") return
 setOpen(true)
 window.setTimeout(() => {const el = document.getElementById("publications")
-if (el) window.scrollTo({top: el.getBoundingClientRect().top + window.scrollY - 140, behavior: "smooth" })
+if (el) window.scrollTo({top: el.getBoundingClientRect().top + window.scrollY - 140 * (el.currentCSSZoom || 1), behavior: "smooth" })
 }, 120)
 }
 go()

@@ -513,7 +513,7 @@ setTimeout(() => {const all = Array.from(document.querySelectorAll(row ? '[id^="
 const el = all.find((x) => x.getBoundingClientRect().height > 0)
 if (!el) return
 const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-window.scrollTo({top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - 148), behavior: calm ? "auto" : "smooth" })
+window.scrollTo({top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - 148 * (el.currentCSSZoom || 1)), behavior: calm ? "auto" : "smooth" })
 }, wait)
 return true
 }

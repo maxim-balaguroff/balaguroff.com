@@ -12,23 +12,24 @@ pill.style.translate = hidden ? "0 -130px" : "0 0"
 pill.style.opacity = hidden ? "0" : "1"
 pill.style.pointerEvents = hidden ? "none" : ""
 }
+const mzNav = () => (document.querySelector('[data-sloj="' + layer + '"]') || {}).currentCSSZoom || 1
 let lastY = window.scrollY
 let pointerNear = false
 let raf = 0
 const update = () => {raf = 0
 const y = window.scrollY
-if (y < TOP_ZONE) {apply(false)
+if (y < TOP_ZONE * mzNav()) {apply(false)
 lastY = y
 return
 }
 const delta = y - lastY
-if (Math.abs(delta) < STEP) return
+if (Math.abs(delta) < STEP * mzNav()) return
 lastY = y
 apply(delta > 0 && !pointerNear)
 }
 const onScroll = () => {if (!raf) raf = requestAnimationFrame(update)
 }
-const onMove = (e ) => {pointerNear = e.clientY < EDGE
+const onMove = (e ) => {pointerNear = e.clientY < EDGE * mzNav()
 if (pointerNear) apply(false)
 }
 const onKey = (e ) => {if (e.key === "Tab") apply(false)

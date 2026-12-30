@@ -12,7 +12,7 @@ function strelka() {
             const b = [...document.querySelectorAll('[data-sloj="' + SLEDUYUSHCHIJ + '"]')].find((x) => x.getBoundingClientRect().height > 0)
             if (!b) return
             const tiho = matchMedia("(prefers-reduced-motion: reduce)").matches
-            scrollTo({ top: Math.max(0, b.getBoundingClientRect().top + scrollY - 24), behavior: tiho ? "auto" : "smooth" })
+            scrollTo({ top: Math.max(0, b.getBoundingClientRect().top + scrollY - 24 * (b.currentCSSZoom || 1)), behavior: tiho ? "auto" : "smooth" })
         }
         el.addEventListener("click", vniz)
         el.addEventListener("keydown", (e) => {

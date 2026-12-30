@@ -55,5 +55,5 @@ for (const s of ["touchstart", "keydown", "mousedown"]) addEventListener(s, () =
 
 export function k_mestu(el) {
     const s = getComputedStyle(el)
-    doehat(el.getBoundingClientRect().top + scrollY - (parseFloat(s.scrollMarginTop) || 0))
+    doehat(el.getBoundingClientRect().top + scrollY - (parseFloat(s.scrollMarginTop) || 0) * (el.currentCSSZoom || 1))
 }

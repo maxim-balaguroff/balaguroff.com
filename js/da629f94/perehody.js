@@ -158,7 +158,7 @@ export function uderzhat(nachalo = 0) {
         el = imya && !SAM.test(imya) && document.getElementById(decodeURIComponent(imya))
     } catch (e) {}
     if (!el || !el.getClientRects().length) return
-    const sdvig = () => el.getBoundingClientRect().top - (parseFloat(getComputedStyle(el).scrollMarginTop) || 0)
+    const sdvig = () => el.getBoundingClientRect().top - (parseFloat(getComputedStyle(el).scrollMarginTop) || 0) * (el.currentCSSZoom || 1)
     if (scrollY && Math.abs(sdvig()) > 4) return
     let y = scrollY, m = y + sdvig(), srok = performance.now() + 4000
     const sverit = () => {
@@ -274,6 +274,7 @@ async function postavit_stranicu(u, polozhenie, d, m, ubrat_stili, drugoj) {
     const staryj = document.getElementById("main")
     usypit(staryj)
     staryj.replaceWith(document.adoptNode(m))
+    for (const v of m.querySelectorAll("video,audio")) try { v.load() } catch (e) {}
     if (drugoj) smenit_yazyk(d, do_, obshchie.filter((x) => !do_.includes(x)))
     const p1 = document.querySelector("[data-podval]"), p2 = d.querySelector("[data-podval]")
     const drugoj_podval = p1 && p2 && p1.dataset.podval !== p2.dataset.podval

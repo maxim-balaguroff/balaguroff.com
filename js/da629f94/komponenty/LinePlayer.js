@@ -424,7 +424,7 @@ root.classList.add("row")
 root.classList.remove("stack")
 const width = root.offsetWidth
 const own = pill.offsetWidth - (parseFloat(getComputedStyle(pill).paddingRight) || 0) + b.pr
-if (own - b.pr + b.g + width + 32 <= w.innerWidth) {pill.style.paddingRight = b.g + width + "px"
+if ((own - b.pr + b.g + width + 32) * (pill.currentCSSZoom || 1) <= w.innerWidth) {pill.style.paddingRight = b.g + width + "px"
 pill.style.removeProperty("padding-bottom")
 if (dockBox) dockBox.style.width = "max-content"
 push(0)
@@ -457,7 +457,7 @@ if (peekY >= 0 && Math.abs(w.scrollY - peekY) > 60) peekY = -1
 const pill = document.querySelector('[data-sloj="' + navLayer + '"]')
 if (pill) {const hidden = pill.style.opacity === "0"
 const parent = pill.offsetParent
-const base = parent ? parent.getBoundingClientRect().top : 0
+const base = parent ? parent.getBoundingClientRect().top / (pill.currentCSSZoom || 1) : 0
 const bottom = base + pill.offsetTop + pill.offsetHeight
 const under = pill.offsetHeight > 0 && bottom > 0 && bottom < 240 ? Math.round(bottom + 10) : 14
 if (!hidden) top = under

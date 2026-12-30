@@ -51,7 +51,7 @@ const show = () => {if (l.scrollWidth <= l.clientWidth + 1) return
 const a = l.getBoundingClientRect()
 const b = on.getBoundingClientRect()
 if (b.left >= a.left && b.right <= a.right - 32) return
-l.scrollLeft += b.left - a.left - (a.width - b.width) / 2
+l.scrollLeft += (b.left - a.left - (a.width - b.width) / 2) / (l.currentCSSZoom || 1)
 }
 show()
 if (typeof ResizeObserver === "undefined") return

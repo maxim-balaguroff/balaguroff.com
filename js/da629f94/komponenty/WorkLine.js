@@ -184,7 +184,7 @@ return m ? m[1].toUpperCase() : ""
 const goToSide = (k ) => {setTimeout(() => {const side = (Array.from(document.querySelectorAll('[id="side-' + k + '"]')) ).map((n) => n.closest(".side") ).find((n) => n && n.getBoundingClientRect().height > 0)
 const row = (Array.from(document.querySelectorAll(".kq")) ).find((n) => n.getBoundingClientRect().height > 0 && ((n.querySelector(".klet") || {}) ).textContent?.trim() === k)
 const el = side || row
-if (el) window.scrollTo({top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - 24), behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })
+if (el) window.scrollTo({top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - 24 * (el.currentCSSZoom || 1)), behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })
 }, 120)
 }
 function Album({sides, items, accent, ext, preview }) {const canvas = RenderTarget.current() === RenderTarget.canvas || RenderTarget.current() === RenderTarget.export
@@ -294,7 +294,7 @@ useEffect(() => {const n = el.current
 if (!n || RenderTarget.current() === RenderTarget.canvas || RenderTarget.current() === RenderTarget.export) return
 const fit = () => {const b = n.getBoundingClientRect()
 const w = document.documentElement.clientWidth
-n.style.setProperty("--kpad", Math.max(0, Math.floor(Math.min(b.left, w - b.right))) + "px")
+n.style.setProperty("--kpad", Math.max(0, Math.floor(Math.min(b.left, w - b.right) / (n.currentCSSZoom || 1))) + "px")
 }
 fit()
 window.addEventListener("resize", fit)

@@ -47,7 +47,7 @@ return (jsx(Stage, null, jsx("text", {x: 0, y: 8, fill: airy ? MUTED : FAINT, st
 const x = left + r.a * span
 const w = (r.b - r.a) * span
 const delay = 0.15 + i * 0.11
-return (jsx("g", {key: r.id }, jsx("text", {x: 0, y: y + 4, fill: MUTED, style: small }, r.id), jsx("line", {x1: left, x2: left + span, y1: y, y2: y, stroke: "white", strokeOpacity: 0.08 }), jsx("rect", {x: x, y: y - 3, width: w, height: 6, rx: 3, fill: ICE, fillOpacity: r.tone, style: {transformBox: "fill-box", transformOrigin: "left center", transform: on ? "scaleX(1)" : "scaleX(0)", transition: "transform 1s " + EASE + " " + delay + "s" } }), jsx("rect", {x: left + r.m * span - 1, y: y - 6, width: 2, height: 12, rx: 1, fill: "white", style: {opacity: on ? 1 : 0, transition: "opacity .5s ease " + (delay + 0.6) + "s" } }), jsx("text", {x: 280, y: y + 4, textAnchor: "end", fill: r.call === "Ready to drill" ? GOLD : r.tone > 0.6 ? "rgba(245, 245, 245, 0.9)" : MUTED, style: {...small, opacity: on ? 1 : 0, transition: "opacity .5s ease " + (delay + 0.7) + "s" } }, r.call))
+return (jsx("g", {key: r.id }, jsx("text", {x: 0, y: y + 4, fill: MUTED, style: small }, r.id), jsx("line", {x1: left, x2: left + span - 8, y1: y, y2: y, stroke: "white", strokeOpacity: 0.08 }), jsx("rect", {x: x, y: y - 3, width: w, height: 6, rx: 3, fill: ICE, fillOpacity: r.tone, style: {transformBox: "fill-box", transformOrigin: "left center", transform: on ? "scaleX(1)" : "scaleX(0)", transition: "transform 1s " + EASE + " " + delay + "s" } }), jsx("rect", {x: left + r.m * span - 1, y: y - 6, width: 2, height: 12, rx: 1, fill: "white", style: {opacity: on ? 1 : 0, transition: "opacity .5s ease " + (delay + 0.6) + "s" } }), jsx("text", {x: 280, y: y + 4, textAnchor: "end", fill: r.call === "Ready to drill" ? GOLD : r.tone > 0.6 ? "rgba(245, 245, 245, 0.9)" : MUTED, style: {...small, opacity: on ? 1 : 0, transition: "opacity .5s ease " + (delay + 0.7) + "s" } }, r.call))
 )
 }))
 )
@@ -73,9 +73,9 @@ return (jsx(Stage, null, cells.map((c, i) => (jsx("rect", {key: i, x: c.x, y: c.
 }
 function Survey({on } ) {const left = 74
 const right = 272
-const top = 16
+const top = 4
 const lines = 8
-const gap = 13
+const gap = 12
 let d = "M" + left + " " + top
 for (let i = 0; i < lines; i++) {const y = top + i * gap
 const toRight = i % 2 === 0
@@ -83,7 +83,7 @@ d += " L" + (toRight ? right - 6 : left + 6) + " " + y
 if (i < lines - 1) d += " Q" + (toRight ? right + 3 : left - 3) + " " + (y + gap / 2) + " " + (toRight ? right - 6 : left + 6) + " " + (y + gap)
 }
 const ties = [left + 44, left + 104, left + 164]
-return (jsx(Stage, null, jsx("text", {x: 0, y: 84, fill: MUTED, style: small }, jsx("tspan", {x: 0, dy: -8 }, "Continue"), jsx("tspan", {x: 0, dy: 15 }, "or stop")), jsx("path", {d: "M10 " + (top + 44) + " C 30 " + (top + 44) + " 44 " + top + " " + left + " " + top, fill: "none", stroke: ICE, strokeOpacity: 0.55, pathLength: 1, strokeDasharray: "1 1", strokeDashoffset: on ? 0 : 1, style: {transition: "stroke-dashoffset .8s ease .1s" } }), jsx("circle", {cx: 10, cy: top + 44, r: 4.5, fill: CARD, stroke: ICE, strokeOpacity: 0.9, style: {opacity: on ? 1 : 0, transition: "opacity .4s ease" } }), jsx("rect", {x: left - 8, y: top - 8, width: right - left + 16, height: (lines - 1) * gap + 16, rx: 3, fill: "none", stroke: "white", strokeOpacity: 0.14 }), ties.map((x, i) => (jsx("line", {key: i, x1: x, x2: x, y1: top - 8, y2: top + (lines - 1) * gap + 8, stroke: "white", strokeOpacity: on ? 0.22 : 0, strokeDasharray: "2 3", style: {transition: "stroke-opacity .6s ease " + (1.8 + i * 0.15) + "s" } })
+return (jsx(Stage, null, jsx("text", {x: 15, y: 128, fill: MUTED, style: small }, "Continue or stop"), jsx("path", {d: "M5 118.5 C 5 50 34 " + top + " " + left + " " + top, fill: "none", stroke: ICE, strokeOpacity: 0.55, pathLength: 1, strokeDasharray: "1 1", strokeDashoffset: on ? 0 : 1, style: {transition: "stroke-dashoffset .8s ease .1s" } }), jsx("circle", {cx: 5, cy: 123, r: 4.5, fill: CARD, stroke: ICE, strokeOpacity: 0.9, style: {opacity: on ? 1 : 0, transition: "opacity .4s ease" } }), jsx("rect", {x: left - 8, y: top - 8, width: right - left + 16, height: (lines - 1) * gap + 16, rx: 3, fill: "none", stroke: "white", strokeOpacity: 0.14 }), ties.map((x, i) => (jsx("line", {key: i, x1: x, x2: x, y1: top - 8, y2: top + (lines - 1) * gap + 8, stroke: "white", strokeOpacity: on ? 0.22 : 0, strokeDasharray: "2 3", style: {transition: "stroke-opacity .6s ease " + (1.8 + i * 0.15) + "s" } })
 )), jsx("path", {d: d, fill: "none", stroke: ICE, strokeWidth: 1.2, strokeLinecap: "round", pathLength: 1, strokeDasharray: "1 1", strokeDashoffset: on ? 0 : 1, style: {transition: "stroke-dashoffset 2.2s ease-in-out .5s" } }))
 )
 }
@@ -150,8 +150,8 @@ const body = A ? "rgba(245, 245, 245, 0.68)" : MUTED
 const glow = (e ) => {if (e.pointerType !== "mouse") return
 const k = e.currentTarget
 const r = k.getBoundingClientRect()
-k.style.setProperty("--mx", Math.round(e.clientX - r.left) + "px")
-k.style.setProperty("--my", Math.round(e.clientY - r.top) + "px")
+k.style.setProperty("--mx", Math.round((e.clientX - r.left) / (k.currentCSSZoom || 1)) + "px")
+k.style.setProperty("--my", Math.round((e.clientY - r.top) / (k.currentCSSZoom || 1)) + "px")
 }
 const toTools = (e , side ) => {const all = Array.from(document.querySelectorAll('[id="tools"]'))
 const root = all.find((n) => n.getBoundingClientRect().height > 0)
@@ -164,7 +164,7 @@ const open = part.map((n) => n.closest(".side") ).find((n) => n && n.getBounding
 const list = Array.from(document.querySelectorAll(".kq"))
 const row = list.find((n) => n.getBoundingClientRect().height > 0 && ((n.querySelector(".klet") || {}) ).textContent?.trim() === side)
 const el = open || row || root
-window.scrollTo({top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - 24), behavior: calm ? "auto" : "smooth" })
+window.scrollTo({top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - 24 * (el.currentCSSZoom || 1)), behavior: calm ? "auto" : "smooth" })
 }, 60)
 }
 return (jsx("div", {ref: ref, className: "dcr", style: {...style, width: "100%", fontFamily: TEXT, color: "#fff" } }, jsx("style", {dangerouslySetInnerHTML: {__html: CSS } }), label ? jsx("h2", {style: {margin: PH ? "0 0 44px" : "0 0 36px", fontFamily: FONT, fontSize: "var(--s2)", lineHeight: 1.12, fontWeight: 400, letterSpacing: "-0.03em", color: "#fff" } }, label) : null, jsx("div", {style: {display: "grid", gridTemplateColumns: "repeat(" + columns + ", minmax(0, 1fr))", gridAutoRows: ST ? "1fr" : undefined, gap: A ? (R ? 24 : 16) : 20 } }, CARDS.map(({href, ask, gets, result, Visual, side }, i) => {const on = hover === i || act === i

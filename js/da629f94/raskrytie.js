@@ -10,13 +10,13 @@ const ryady = () => document.querySelectorAll('[data-raskryv="ryad"]')
 
 function postavit(r, otkryt, srazu) {
     if (r.classList.contains("otkryt") === otkryt) return
-    const bylo = r.getBoundingClientRect().height
+    const bylo = r.getBoundingClientRect().height / (r.currentCSSZoom || 1)
     const idyot = edut.get(r)
     if (idyot) idyot.cancel()
     if (otkryt) r.style.setProperty("--raskryt", /^rgba/.test(getComputedStyle(r).backgroundColor) ? "rgba(255,255,255,.07)" : "rgb(0,0,0)")
     r.classList.toggle("otkryt", otkryt)
     shapka(r).setAttribute("aria-expanded", otkryt)
-    const stalo = r.getBoundingClientRect().height
+    const stalo = r.getBoundingClientRect().height / (r.currentCSSZoom || 1)
     if (srazu || tiho.matches || Math.abs(stalo - bylo) < 1) return
     const kadry = Array.from({ length: KADROV + 1 }, (_, i) => ({ height: bylo + (stalo - bylo) * (i === KADROV ? 1 : hod((SEK * i) / KADROV)) + "px" }))
     const x = r.animate(kadry, { duration: SEK * 1000 })

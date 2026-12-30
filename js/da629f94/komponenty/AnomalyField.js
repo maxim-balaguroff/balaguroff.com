@@ -156,9 +156,9 @@ mctx.fillRect(0, 0, mw, mh)
 mctx.globalCompositeOperation = "source-over"
 }
 const resize = () => {const host = (canvas.offsetParent ) || canvas.parentElement
-const hb = bleed && host ? host.getBoundingClientRect() : null
+const mzM = canvas.currentCSSZoom || 1, svoiM = (r) => ({left: r.left / mzM, top: r.top / mzM, width: r.width / mzM, height: r.height / mzM }), hb = bleed && host ? svoiM(host.getBoundingClientRect()) : null
 const use = !!hb && hb.width > 1
-if (use && hb) {const vw = document.documentElement.clientWidth || (P.__env ? P.__env.vw : window.innerWidth)
+if (use && hb) {const vw = (document.documentElement.clientWidth || (P.__env ? P.__env.vw : window.innerWidth)) / mzM
 BX = Math.max(0, hb.left)
 BW = Math.max(1, hb.width)
 canvas.style.position = "absolute"
@@ -168,8 +168,8 @@ canvas.style.width = vw + "px"
 canvas.style.height = "100%"
 }
 let lift = 0
-if ((reachTop || reachDown > 0) && host) {const tb = host.getBoundingClientRect()
-lift = reachTop ? Math.max(0, Math.round(tb.top + (P.__env ? P.__env.scrollY : window.scrollY || 0))) : 0
+if ((reachTop || reachDown > 0) && host) {const tb = svoiM(host.getBoundingClientRect())
+lift = reachTop ? Math.max(0, Math.round(tb.top + (P.__env ? P.__env.scrollY : (window.scrollY || 0) / mzM))) : 0
 canvas.style.position = "absolute"
 canvas.style.top = -lift + "px"
 canvas.style.height = "calc(100% + " + (lift + reachDown) + "px)"
@@ -806,8 +806,8 @@ const io = typeof IntersectionObserver !== "undefined" ? new IntersectionObserve
 if (io) io.observe(canvas)
 const onMove = (e ) => {if (e.pointerType !== "mouse") return
 const r = canvas.getBoundingClientRect()
-const x = (e.clientX - r.left - BX) / BW
-const y = (e.clientY - r.top - BY) / BH
+const x = ((e.clientX - r.left) / (canvas.currentCSSZoom || 1) - BX) / BW
+const y = ((e.clientY - r.top) / (canvas.currentCSSZoom || 1) - BY) / BH
 inside = x >= 0 && x <= 1 && y >= 0 && y <= 1
 if (inside) {tx = x
 ty = y
@@ -1011,8 +1011,8 @@ const post = (msg , tr ) => {try {worker.postMessage(msg, tr || [])
 } catch (e) {}
 }
 const measure = () => {const host = (canvas.offsetParent ) || canvas.parentElement
-const hb = host ? host.getBoundingClientRect() : null
-const vw = document.documentElement.clientWidth || window.innerWidth
+const mzM = canvas.currentCSSZoom || 1, hrM = host ? host.getBoundingClientRect() : null, hb = hrM ? {left: hrM.left / mzM, top: hrM.top / mzM, width: hrM.width / mzM, height: hrM.height / mzM } : null
+const vw = (document.documentElement.clientWidth || window.innerWidth) / mzM
 const use = bleed && !!hb && hb.width > 1
 if (use && hb) {BX = Math.max(0, hb.left)
 BW = Math.max(1, hb.width)
@@ -1023,7 +1023,7 @@ canvas.style.width = vw + "px"
 canvas.style.height = "100%"
 }
 let lift = 0
-if ((reachTop || reachDown > 0) && hb) {lift = reachTop ? Math.max(0, Math.round(hb.top + (window.scrollY || 0))) : 0
+if ((reachTop || reachDown > 0) && hb) {lift = reachTop ? Math.max(0, Math.round(hb.top + (window.scrollY || 0) / mzM)) : 0
 canvas.style.position = "absolute"
 canvas.style.top = -lift + "px"
 canvas.style.height = "calc(100% + " + (lift + reachDown) + "px)"
@@ -1038,7 +1038,7 @@ BW = W
 }
 BY = Math.min(lift, H - 1)
 BH = Math.max(1, H - BY)
-return {W, H, vw, dpr: window.devicePixelRatio || 1, coarse: !!window.matchMedia && window.matchMedia("(pointer: coarse)").matches, win: typeof navigator !== "undefined" && /Windows NT/.test(navigator.userAgent || ""), scrollY: window.scrollY || 0, hl: hb ? hb.left : 0, ht: hb ? hb.top : 0, hw: hb ? hb.width : 0, hh: hb ? hb.height : 0 }
+return {W, H, vw, dpr: window.devicePixelRatio || 1, coarse: !!window.matchMedia && window.matchMedia("(pointer: coarse)").matches, win: typeof navigator !== "undefined" && /Windows NT/.test(navigator.userAgent || ""), scrollY: (window.scrollY || 0) / mzM, hl: hb ? hb.left : 0, ht: hb ? hb.top : 0, hw: hb ? hb.width : 0, hh: hb ? hb.height : 0 }
 }
 const applyScroll = () => {if (scrollFade <= 0) return
 const r = canvas.getBoundingClientRect()
@@ -1066,8 +1066,8 @@ sendVis()
 }
 const onMove = (e ) => {if (e.pointerType !== "mouse") return
 const r = canvas.getBoundingClientRect()
-const x = (e.clientX - r.left - BX) / BW
-const y = (e.clientY - r.top - BY) / BH
+const x = ((e.clientX - r.left) / (canvas.currentCSSZoom || 1) - BX) / BW
+const y = ((e.clientY - r.top) / (canvas.currentCSSZoom || 1) - BY) / BH
 const inside = x >= 0 && x <= 1 && y >= 0 && y <= 1
 if (!inside && !wasInside) return
 wasInside = inside

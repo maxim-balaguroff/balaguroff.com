@@ -59,7 +59,7 @@ if (!el) return
 e.preventDefault()
 if (side) window.dispatchEvent(new CustomEvent("worklineopen", {detail: side }))
 const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-const top = Math.max(0, el.getBoundingClientRect().top + window.scrollY - 24)
+const top = Math.max(0, el.getBoundingClientRect().top + window.scrollY - 24 * (el.currentCSSZoom || 1))
 window.scrollTo({top, behavior: calm ? "auto" : "smooth" })
 }
 return (jsx("div", {className: id, style: {...style,
